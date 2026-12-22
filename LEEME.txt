@@ -1,0 +1,30 @@
+ÁRBOLES NAVIDEÑOS - CONFIGURACIÓN FIREBASE
+==========================================
+
+Esta versión usa Firebase Authentication (inicio de sesión anónimo) y Cloud Firestore.
+No requiere PHP ni MySQL. Conserva el diseño y las animaciones del sitio.
+
+1) Crea un proyecto en https://console.firebase.google.com/.
+2) En Authentication > Sign-in method, habilita Anonymous (Anónimo).
+3) En Project settings > General > Your apps, registra una aplicación Web (</>) y copia firebaseConfig.
+4) Edita firebase-config.js y reemplaza todos los valores de ejemplo por los valores reales.
+5) En Firestore Database, crea una base de datos (modo producción).
+6) En Firestore > Rules, pega el contenido de firestore.rules y publica las reglas.
+7) Sube index.html y firebase-config.js al mismo directorio de tu hosting o sitio web.
+   También conserva los recursos originales que ya acompañaban al index.html.
+8) Abre el sitio por HTTPS y prueba crear un árbol, abrir el enlace en otro navegador
+   y enviar un mensaje.
+
+SEGURIDAD Y PRIVACIDAD
+- El enlace público permite enviar mensajes al árbol.
+- Las reglas de Firestore bloquean la lectura de mensajes hasta releaseAt (25 de diciembre).
+- Solo la sesión anónima del navegador que creó el árbol puede leer los mensajes tras la fecha.
+- Si se borran los datos del navegador o se cambia de dispositivo, la sesión anónima
+  del propietario puede perderse. Para recuperar árboles desde otro dispositivo habría
+  que añadir inicio de sesión con correo u otro proveedor.
+- La configuración web de Firebase no es una contraseña; la protección real está en
+  las reglas de Firestore. No publiques nunca una cuenta de servicio ni claves privadas.
+
+NOTA
+La fecha de desbloqueo se calcula para el próximo 25 de diciembre si el árbol se crea
+el 25 de diciembre o después. El contador visual original se conserva.

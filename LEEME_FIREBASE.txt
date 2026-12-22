@@ -1,0 +1,38 @@
+ÁRBOLES NAVIDEÑOS - CONEXIÓN FIREBASE
+====================================
+
+La configuración web del proyecto navidad-hpc-2026 ya está incorporada en
+firebase-config.js. El sitio utiliza Firebase Authentication anónimo y
+Cloud Firestore mediante los módulos web de Firebase.
+
+PASOS QUE FALTAN EN FIREBASE CONSOLE
+------------------------------------
+1) Abre https://console.firebase.google.com/ y selecciona navidad-hpc-2026.
+2) En Authentication > Sign-in method, habilita el proveedor Anonymous (Anónimo).
+3) En Firestore Database, crea una base de datos si todavía no existe.
+4) En Firestore Database > Rules, pega el contenido de firestore.rules y pulsa
+   Publish (Publicar).
+5) Publica index.html y firebase-config.js en el mismo directorio de tu hosting.
+   Conserva también los recursos originales que acompañaban al index.html.
+6) Sirve el sitio mediante HTTPS (o localhost para pruebas) y prueba crear un
+   árbol, abrir el enlace desde otro navegador y enviar un mensaje.
+
+IMPORTANTE
+----------
+- La configuración web incluida aquí no es una contraseña ni una clave privada.
+- No publiques claves privadas ni archivos de cuentas de servicio.
+- La autenticación anónima debe estar habilitada en Firebase para que el sitio
+  pueda crear árboles y guardar mensajes.
+- Las reglas de Firestore deben publicarse en el proyecto correcto. Sin ellas,
+  la aplicación puede mostrar errores de permisos.
+- La sesión anónima del propietario se conserva en el navegador. Si se borran
+  los datos del navegador o se cambia de dispositivo, podría perderse el acceso
+  de propietario al árbol.
+- Los mensajes se pueden leer por el propietario a partir de releaseAt, que el
+  sitio fija para el próximo 25 de diciembre.
+
+ARCHIVOS
+--------
+- index.html: página y lógica de la aplicación.
+- firebase-config.js: configuración de la aplicación web Firebase.
+- firestore.rules: reglas de seguridad de Cloud Firestore.
